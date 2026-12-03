@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -155,7 +155,7 @@ class _AttendanceHomeState extends State<AttendanceHome> {
 
   String _duration(int mins) {
     final h = mins ~/ 60, m = mins % 60;
-    return '${h}س ${m}د';
+    return '$hس $mد';
   }
 
   int _worked(AttendanceRecord r) {
@@ -251,7 +251,7 @@ class _AttendanceHomeState extends State<AttendanceHome> {
     final open = _openRecord;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('بصمتي', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('بصمة الدوام', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [IconButton(onPressed: _settings, icon: const Icon(Icons.settings_outlined), tooltip: 'الإعدادات')],
       ),
       body: _loading
